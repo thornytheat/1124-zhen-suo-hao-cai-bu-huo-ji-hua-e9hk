@@ -97,6 +97,52 @@ function openRecord(record) {
     byId('evidence').scrollIntoView({block:'nearest'});
 }
 
+function renderGoodsReceipt(target, stage) {
+    const noteLabels = {
+        note:'送货单', order_ref:'补货单', sku:'耗材', store:'库点', ordered_units:'下单件数',
+        accepted_units:'验收合格', rejected_units:'验收拒收', backorder_units:'欠交件数',
+        over_delivered_units:'超送件数', state:'送货状态', reason:'处置证据', due_day:'承诺到货日',
+        received_day:'实际到货日', mixed_delivery:'整箱散件混送', late_delivery:'晚到',
+    };
+    const policyLabels = {
+        note:'送货单', sku:'耗材', store:'库点', backorder_units:'欠交件数',
+        daily_demand_rate:'日均用量', available_on_hand:'当前现货', runway_days:'可支撑天数',
+        wait_days:'补送等待窗', decision:'处置决定', reason:'依据', reserved_cases:'预留箱数',
+        reserved_cost_cents:'预留金额(分)', replacement_order_ref:'新补单号',
+    };
+    const requestLabels = {
+        sku:'耗材', store:'库点', on_hand:'验收后现货', inbound:'在途欠交',
+        accepted_units:'本期验收合格', open_backorder_units:'未结欠交',
+        reorder_excluded_units:'转新单剔除', pack:'装箱规格',
+    };
+    const decisionText = (value) => value === 'REORDER_NEW' ? '转新单'
+        : value === 'WAIT_BACKORDER' ? '继续等欠交' : text(value);
+    const policies = (stage.policies || []).map((row) => ({...row, decision: decisionText(row.decision)}));
+    target.append(named('h3', undefined));
+    target.lastChild.textContent = `送货单结算（${stage.records.length}）`;
+    renderTable(target, stage.records, noteLabels);
+    if (policies.length) {
+        target.append(named('h3', `欠交处置（${policies.length}）`));
+        renderTable(target, policies, policyLabels);
+    }
+    if (stage.recomputed?.length) {
+        target.append(named('h3', `同单重算后的现货与在途（${stage.recomputed.length}）`));
+        renderTable(target, stage.recomputed, requestLabels);
+    }
+    if (stage.orphans?.length) {
+        target.append(named('h3', `无送货单隔离凭证（${stage.orphans.length}，不计入现货）`));
+        renderTable(target, stage.orphans);
+    }
+    if (stage.posting?.length) {
+        const detail = named('details');
+        detail.append(named('summary', `验收过账明细（${stage.posting.length}，含重试/修订留证）`));
+        const box = named('div');
+        renderTable(box, stage.posting);
+        detail.append(box);
+        target.append(detail);
+    }
+}
+
 function renderEvidence() {
     const selected = typeof selection === 'number' ? active?.stages[selection] : null;
     stageLinks.forEach((link, index) => {
@@ -115,14 +161,20 @@ function renderEvidence() {
     if (!selected) return;
     byId('evidence-heading').textContent = selected.title;
     byId('evidence-summary').textContent = selected.summary;
-    renderTable(byId('stage-records'), selected.records || [], selected.columns);
+    const target = byId('stage-records');
+    target.replaceChildren();
+    if (selected.title === '送货验收') {
+        renderGoodsReceipt(target, selected);
+    } else {
+        renderTable(target, selected.records || [], selected.columns);
+    }
     if (selected.errors?.length) {
         const issues = named('details');
         issues.append(named('summary', `隔离 ${selected.errors.length} 条记录`));
         const records = named('div');
         renderTable(records, selected.errors);
         issues.append(records);
-        byId('stage-records').append(issues);
+        target.append(issues);
     }
 }
 

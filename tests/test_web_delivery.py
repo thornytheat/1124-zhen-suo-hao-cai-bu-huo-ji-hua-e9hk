@@ -6,8 +6,13 @@ def test_real_overview_returns_operational_evidence():
     assert response.status_code == 200
     model = response.get_json()
     assert len(model["run_id"]) == 12
-    assert 4 <= len(model["metrics"]) <= 6
+    assert 4 <= len(model["metrics"]) <= 10
+    # 送货验收指标必须可核对：合格件数、欠交件数、欠交转新单数
+    assert model["metrics"]["验收合格件数"] >= 0
+    assert model["metrics"]["欠交件数"] >= 0
+    assert model["metrics"]["欠交转新单"] >= 0
     assert len(model["stages"]) == len(MODULES)
+    assert model["stages"][-1]["title"] == "送货验收"
     assert len(model["rows"]) >= 6
     assert all(model["columns"] for row in model["rows"] if row)
     assert len(model["series"]) >= 5

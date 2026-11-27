@@ -21,6 +21,10 @@ def test_stock_and_order_ledgers_conserve_cents_and_fulfillment(capacity):
     portfolio=plan['reconciliation']['purchase_comparison']
     receipts=plan['reconciliation']['receipt_balance']
     stockroom={(item['store'],item['sku']):item for item in root['stock']}
+    # 送货验收后，现货 = 原始现货 + 验收合格件数；未到欠交不混入现货
+    accepted_by_account=Counter()
+    for note in plan['stages'][6]['records']:
+        accepted_by_account[note['store'],note['sku']] += note['accepted_units']
     expected_budget=capacity*1000
     assert portfolio['budget_cents']==expected_budget
     assert sum(row['spent'] for row in stage)==portfolio['baseline_spend_cents']
@@ -31,7 +35,8 @@ def test_stock_and_order_ledgers_conserve_cents_and_fulfillment(capacity):
     assert receipts['balance_ok']
     for order in stage:
         item=stockroom[order['store'],order['sku']]
-        assert order['pack']==item['pack'] and order['on_hand']==item['on_hand']
+        corrected_on_hand=item['on_hand']+accepted_by_account[order['store'],order['sku']]
+        assert order['pack']==item['pack'] and order['on_hand']==corrected_on_hand
         assert order['allocated_cases']<=order['requested_cases']
         assert order['spent']==order['allocated_cases']*item['case_cost']
         if order['allocated_cases']:

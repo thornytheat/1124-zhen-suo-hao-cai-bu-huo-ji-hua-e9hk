@@ -6,7 +6,7 @@
       "pack": 12,
       "case_cost": 645,
       "on_hand": 10,
-      "inbound": 4,
+      "inbound": 0,
       "critical": true,
       "cold_capacity": 103,
       "min_term_days": 5
@@ -17,7 +17,7 @@
       "pack": 16,
       "case_cost": 790,
       "on_hand": 11,
-      "inbound": 8,
+      "inbound": 0,
       "critical": false,
       "cold_capacity": 116,
       "min_term_days": 6
@@ -28,7 +28,7 @@
       "pack": 10,
       "case_cost": 935,
       "on_hand": 12,
-      "inbound": 12,
+      "inbound": 0,
       "critical": false,
       "cold_capacity": 129,
       "min_term_days": 7
@@ -50,7 +50,7 @@
       "pack": 8,
       "case_cost": 500,
       "on_hand": 14,
-      "inbound": 4,
+      "inbound": 0,
       "critical": true,
       "cold_capacity": 155,
       "min_term_days": 9
@@ -61,7 +61,7 @@
       "pack": 12,
       "case_cost": 645,
       "on_hand": 15,
-      "inbound": 8,
+      "inbound": 0,
       "critical": false,
       "cold_capacity": 90,
       "min_term_days": 10
@@ -72,7 +72,7 @@
       "pack": 16,
       "case_cost": 790,
       "on_hand": 16,
-      "inbound": 12,
+      "inbound": 0,
       "critical": false,
       "cold_capacity": 103,
       "min_term_days": 11
@@ -94,7 +94,7 @@
       "pack": 24,
       "case_cost": 1080,
       "on_hand": 18,
-      "inbound": 4,
+      "inbound": 0,
       "critical": true,
       "cold_capacity": 129,
       "min_term_days": 4
@@ -105,7 +105,7 @@
       "pack": 8,
       "case_cost": 500,
       "on_hand": 19,
-      "inbound": 8,
+      "inbound": 0,
       "critical": false,
       "cold_capacity": 142,
       "min_term_days": 5
@@ -116,7 +116,7 @@
       "pack": 12,
       "case_cost": 645,
       "on_hand": 20,
-      "inbound": 12,
+      "inbound": 0,
       "critical": false,
       "cold_capacity": 155,
       "min_term_days": 6
@@ -138,7 +138,7 @@
       "pack": 10,
       "case_cost": 935,
       "on_hand": 22,
-      "inbound": 4,
+      "inbound": 0,
       "critical": true,
       "cold_capacity": 103,
       "min_term_days": 8
@@ -149,7 +149,7 @@
       "pack": 24,
       "case_cost": 1080,
       "on_hand": 23,
-      "inbound": 8,
+      "inbound": 0,
       "critical": false,
       "cold_capacity": 116,
       "min_term_days": 9
@@ -22453,6 +22453,302 @@
       "open_minutes": 480,
       "unavailable_minutes": 0,
       "closing_units": 28
+    }
+  ],
+  "delivery_notes": [
+    {
+      "note": "DN-01",
+      "order_ref": "RO-01",
+      "sku": "DRESS-01",
+      "store": "社区巡诊",
+      "pack": 12,
+      "case_cost": 645,
+      "ordered_units": 12,
+      "due_day": 78
+    },
+    {
+      "note": "DN-02",
+      "order_ref": "RO-02",
+      "sku": "GLOVE-02",
+      "store": "北区处置室",
+      "pack": 16,
+      "case_cost": 790,
+      "ordered_units": 16,
+      "due_day": 80
+    },
+    {
+      "note": "DN-03",
+      "order_ref": "RO-03",
+      "sku": "TAPE-03",
+      "store": "东区诊室",
+      "pack": 10,
+      "case_cost": 935,
+      "ordered_units": 20,
+      "due_day": 79
+    },
+    {
+      "note": "DN-04",
+      "order_ref": "RO-04",
+      "sku": "SWAB-05",
+      "store": "北区处置室",
+      "pack": 8,
+      "case_cost": 500,
+      "ordered_units": 16,
+      "due_day": 80
+    },
+    {
+      "note": "DN-05",
+      "order_ref": "RO-05",
+      "sku": "CUP-06",
+      "store": "东区诊室",
+      "pack": 12,
+      "case_cost": 645,
+      "ordered_units": 12,
+      "due_day": 78
+    },
+    {
+      "note": "DN-06",
+      "order_ref": "RO-06",
+      "sku": "GAUZE-07",
+      "store": "社区巡诊",
+      "pack": 16,
+      "case_cost": 790,
+      "ordered_units": 16,
+      "due_day": 77
+    },
+    {
+      "note": "DN-07",
+      "order_ref": "RO-07",
+      "sku": "GLOVE-09",
+      "store": "东区诊室",
+      "pack": 24,
+      "case_cost": 1080,
+      "ordered_units": 24,
+      "due_day": 76
+    },
+    {
+      "note": "DN-08",
+      "order_ref": "RO-08",
+      "sku": "TAPE-10",
+      "store": "社区巡诊",
+      "pack": 8,
+      "case_cost": 500,
+      "ordered_units": 16,
+      "due_day": 79
+    },
+    {
+      "note": "DN-09",
+      "order_ref": "RO-09",
+      "sku": "WIPE-11",
+      "store": "北区处置室",
+      "pack": 12,
+      "case_cost": 645,
+      "ordered_units": 12,
+      "due_day": 78
+    },
+    {
+      "note": "DN-10",
+      "order_ref": "RO-10",
+      "sku": "CUP-13",
+      "store": "社区巡诊",
+      "pack": 10,
+      "case_cost": 935,
+      "ordered_units": 12,
+      "due_day": 80
+    },
+    {
+      "note": "DN-11",
+      "order_ref": "RO-11",
+      "sku": "GAUZE-14",
+      "store": "北区处置室",
+      "pack": 24,
+      "case_cost": 1080,
+      "ordered_units": 24,
+      "due_day": 80
+    }
+  ],
+  "goods_receipts": [
+    {
+      "note": "DN-01",
+      "sku": "DRESS-01",
+      "store": "社区巡诊",
+      "receipt": "GR-01",
+      "day": 82,
+      "posted": 82,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 12,
+      "accepted_units": 12,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-02",
+      "sku": "GLOVE-02",
+      "store": "北区处置室",
+      "receipt": "GR-02",
+      "day": 80,
+      "posted": 80,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 16,
+      "accepted_units": 10,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-03",
+      "sku": "TAPE-03",
+      "store": "东区诊室",
+      "receipt": "GR-03A",
+      "day": 79,
+      "posted": 79,
+      "revision": 1,
+      "unit": "case",
+      "pack": 10,
+      "accepted_units": 1,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-03",
+      "sku": "TAPE-03",
+      "store": "东区诊室",
+      "receipt": "GR-03B",
+      "day": 79,
+      "posted": 79,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 10,
+      "accepted_units": 2,
+      "rejected_units": 2
+    },
+    {
+      "note": "DN-04",
+      "sku": "SWAB-05",
+      "store": "北区处置室",
+      "receipt": "GR-04A",
+      "day": 80,
+      "posted": 80,
+      "revision": 1,
+      "unit": "case",
+      "pack": 8,
+      "accepted_units": 1,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-04",
+      "sku": "SWAB-05",
+      "store": "北区处置室",
+      "receipt": "GR-04B",
+      "day": 80,
+      "posted": 80,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 8,
+      "accepted_units": 6,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-06",
+      "sku": "GAUZE-07",
+      "store": "社区巡诊",
+      "receipt": "GR-06",
+      "day": 77,
+      "posted": 77,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 16,
+      "accepted_units": 16,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-06",
+      "sku": "GAUZE-07",
+      "store": "社区巡诊",
+      "receipt": "GR-06",
+      "day": 77,
+      "posted": 77,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 16,
+      "accepted_units": 16,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-07",
+      "sku": "GLOVE-09",
+      "store": "东区诊室",
+      "receipt": "GR-07",
+      "day": 76,
+      "posted": 76,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 24,
+      "accepted_units": 12,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-07",
+      "sku": "GLOVE-09",
+      "store": "东区诊室",
+      "receipt": "GR-07",
+      "day": 76,
+      "posted": 77,
+      "revision": 2,
+      "unit": "piece",
+      "pack": 24,
+      "accepted_units": 20,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-08",
+      "sku": "TAPE-10",
+      "store": "社区巡诊",
+      "receipt": "GR-08",
+      "day": 79,
+      "posted": 79,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 8,
+      "accepted_units": 16,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-09",
+      "sku": "WIPE-11",
+      "store": "北区处置室",
+      "receipt": "GR-09",
+      "day": 83,
+      "posted": 83,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 12,
+      "accepted_units": 8,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-10",
+      "sku": "CUP-13",
+      "store": "社区巡诊",
+      "receipt": "GR-10",
+      "day": 80,
+      "posted": 80,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 10,
+      "accepted_units": 14,
+      "rejected_units": 0
+    },
+    {
+      "note": "DN-11",
+      "sku": "GAUZE-14",
+      "store": "北区处置室",
+      "receipt": "GR-11",
+      "day": 86,
+      "posted": 86,
+      "revision": 1,
+      "unit": "piece",
+      "pack": 24,
+      "accepted_units": 24,
+      "rejected_units": 0
     }
   ]
 }

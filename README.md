@@ -8,7 +8,7 @@
 docker compose up --build -d
 ```
 
-打开 `http://127.0.0.1:18203/` 查看耗材补货单。左侧六个入口可展开运行证据。调整「补货箱额（箱）」，点击「重算补货」比较处置结果。结束后执行 `docker compose down --remove-orphans`。
+打开 `http://127.0.0.1:18203/` 查看耗材补货单。左侧七个入口可展开运行证据。调整「补货箱额（箱）」，点击「重算补货」比较处置结果。结束后执行 `docker compose down --remove-orphans`。
 
 ## 独立业务模块
 
@@ -18,6 +18,7 @@ docker compose up --build -d
 - 残差区间 `reorder_bands`
 - 整箱分配 `carton_budget`
 - 消耗复盘 `consumption_review`
+- 送货验收 `goods_receipt`（合格件数转现货、欠交留单、幂等过账、欠交等待/转新单、晚到同单重算）
 
 ## 查看运行结果
 

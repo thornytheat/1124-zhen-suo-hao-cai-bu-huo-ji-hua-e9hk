@@ -4,11 +4,13 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from . import carton_budget, consumption_review, demand_smoothing, outage_today, reorder_bands, usage_receipts
+from . import carton_budget, consumption_review, demand_smoothing, goods_receipt, outage_today, reorder_bands, usage_receipts
 
 
 SNAPSHOT = 85
 DEFAULT_CAPACITY = 48
+# 供应商补送的承诺等待窗（天）：现货可支撑天数低于此值时欠交转新单
+BACKORDER_WAIT_DAYS = 7
 
 
 def read_warehouse():
@@ -62,7 +64,15 @@ def run(capacity: int | None = None) -> dict:
     forecast = demand_smoothing.evaluate(known,today=SNAPSHOT)
     validation = forecast_validation(forecast['records'],periods['records'])
     bands = reorder_bands.evaluate(validation,as_of=SNAPSHOT)
-    requests = list(compose_requests(data['stock'],forecast['records'],bands['records']))
+    # 送货验收：只把验收合格件数转现货，未到件数留作送货单欠交，
+    # 并按门诊用量能否撑到补送，决定欠交继续等还是转新单。
+    delivery = goods_receipt.evaluate(
+        data.get('delivery_notes', []), data.get('goods_receipts', []),
+        as_of=SNAPSHOT, forecasts=forecast['records'], stock_rows=data['stock'],
+        wait_days=BACKORDER_WAIT_DAYS,
+    )
+    corrected_stock = delivery['recomputed']['requests']
+    requests = list(compose_requests(corrected_stock,forecast['records'],bands['records']))
     money = 1000*(DEFAULT_CAPACITY if capacity is None else capacity)
     purchase = carton_budget.evaluate(requests,money=money)
     closing = [
@@ -71,28 +81,43 @@ def run(capacity: int | None = None) -> dict:
     ]
     review = consumption_review.evaluate(closing,as_of=SNAPSHOT)
     decisions_view = decisions(purchase['records'],forecast['records'])
+    delivery_balance = goods_receipt.acceptance_balance(delivery)
     return {
         'reconciliation': {
             'receipt_balance': usage_receipts.balance_receipts(tickets),
             'exposure_sensitivity': outage_today.compare_exposure_policies(daily_accounting(tickets['records'],data['daily']),today=SNAPSHOT),
             'purchase_comparison': carton_budget.optimize_cartons(requests,money=money),
             'observed_weekly_holdout': consumption_review.compare_weekly_holdout(closing,as_of=SNAPSHOT),
+            'acceptance_balance': delivery_balance,
         },
         'metrics': {'耗材品项':len(decisions_view),'建议整箱':sum(row['cases'] for row in decisions_view),
                     '建议金额':round(sum(row['cost'] for row in decisions_view),2),
-                    '待人工核量':sum(row['status']=='待人工' for row in decisions_view)},
+                    '待人工核量':sum(row['status']=='待人工' for row in decisions_view),
+                    '验收合格件数':delivery_balance['accepted_pieces_total'],
+                    '欠交件数':delivery_balance['open_backorder_pieces'],
+                    '欠交转新单':sum(row['decision']=='REORDER_NEW' for row in delivery['policies'])},
         'columns': {'sku':'耗材','store':'库点','stock':'现存件数','forecast':'未来七日','buffer':'安全库存',
                     'cases':'建议箱数','cost':'采购金额','status':'处理状态','reason':'处置证据'},
         'rows': decisions_view,
         'series': [{'label':row['label'],'value':round(row['model_mae'],2)}
                    for row in review['records'] if row['scope']=='SKU' and row['model_mae'] is not None],
-        'stages': [{'title':title,'summary':summary,'records':result['records'],'errors':result['errors']}
-                   for title,summary,result in [
-                       ('领用流水','调拨及破损不进入临床消耗，修订冲突保留凭证',tickets),
-                       ('可售修复','断供期按暴露比例修正，重度缺失期隔离',periods),
-                       ('用量建模','同期中位数结合 Croston 稀疏需求模型',forecast),
-                       ('残差区间','非重叠七日回测窗口估计安全件数',bands),
-                       ('整箱分配','按优先级、边际短缺减少量和冷位配额采购',purchase),
-                       ('消耗复盘','对真实结算窗口同时回放模型与同期基线',review),
-                   ]],
+        'stages': [
+            {'title':title,'summary':summary,'records':result['records'],'errors':result['errors']}
+            for title,summary,result in [
+                ('领用流水','调拨及破损不进入临床消耗，修订冲突保留凭证',tickets),
+                ('可售修复','断供期按暴露比例修正，重度缺失期隔离',periods),
+                ('用量建模','同期中位数结合 Croston 稀疏需求模型',forecast),
+                ('残差区间','非重叠七日回测窗口估计安全件数',bands),
+                ('整箱分配','按优先级、边际短缺减少量和冷位配额采购',purchase),
+                ('消耗复盘','对真实结算窗口同时回放模型与同期基线',review),
+            ]
+        ] + [{
+            'title':'送货验收','summary':'合格件数转现货，欠交留在原送货单，晚到按原补货单重算',
+            'records':delivery['records'],'errors':delivery['errors'],
+            'posting':delivery['posting'],'policies':delivery['policies'],
+            'orphans':delivery['orphans'],
+            'recomputed':delivery['recomputed']['requests'],
+            'recomputed_orders':delivery['recomputed']['recomputed_orders'],
+            'late_notes':delivery['recomputed']['late_notes'],
+        }],
     }
